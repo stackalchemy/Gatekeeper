@@ -5,8 +5,16 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="23d6dba8-51a9-4c89-a660-d3088febd5cb" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/API-management-Service/API-management-Service/src/main/java/Gatekeeper/API_management_Service/Entity/Organization.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/API-management-Service/API-management-Service/src/main/java/Gatekeeper/API_management_Service/Entity/enums/OrganizationStatus.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/API-management-Service/API-management-Service/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/API-management-Service/API-management-Service/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/API-management-Service/API-management-Service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/API-management-Service/API-management-Service/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/API-management-Service/API-management-Service/src/main/java/Gatekeeper/API_management_Service/ApiManagementServiceApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/API-management-Service/API-management-Service/src/main/java/Gatekeeper/API_management_Service/ApiManagementServiceApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/API-management-Service/API-management-Service/src/main/java/Gatekeeper/API_management_Service/Configuration/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/API-management-Service/API-management-Service/src/main/java/Gatekeeper/API_management_Service/Configuration/SecurityConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/API-management-Service/API-management-Service/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/API-management-Service/API-management-Service/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/API-management-Service/API-management-Service/src/test/java/Gatekeeper/API_management_Service/ApiManagementServiceApplicationTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/API-management-Service/API-management-Service/src/test/java/Gatekeeper/API_management_Service/ApiManagementServiceApplicationTests.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -16,6 +24,18 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;stackalchemy&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/stackalchemy/Gatekeeper.git&quot;,
+    &quot;accountId&quot;: &quot;f5fd605d-d2b6-4b63-9341-1441aac45287&quot;
+  }
+}</component>
   <component name="MavenImportPreferences">
     <option name="generalSettings">
       <MavenGeneralSettings>
@@ -27,10 +47,69 @@
     <commands />
     <urls />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 7,
-  "fromUser": false
-}]]></component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.6367360939234423" />
+      <entry key="MS500" value="4.643232009920125" />
+      <entry key="S2" value="12.14334203609079" />
+      <entry key="S5" value="22.734086918586552" />
+      <entry key="S10" value="34.65256237382611" />
+      <entry key="S30" value="50.92997859750386" />
+      <entry key="S60" value="56.91631066105616" />
+      <entry key="M2" value="60.30754858745053" />
+      <entry key="M5" value="62.48498917059947" />
+      <entry key="M10" value="63.236675091121484" />
+      <entry key="M15" value="63.498442983425" />
+      <entry key="M30" value="63.875950733092395" />
+      <entry key="H1" value="64.40975201147322" />
+      <entry key="H2" value="65.18407095136453" />
+      <entry key="H4" value="66.08119638294897" />
+      <entry key="D1" value="67.56015504248889" />
+      <entry key="W1" value="67.93321249336624" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="5.51786044838356E-221" />
+      <entry key="S60" value="7.428230239016256E-111" />
+      <entry key="M2" value="8.618718140777243E-56" />
+      <entry key="M5" value="9.422737035935163E-23" />
+      <entry key="M10" value="9.70707836371746E-12" />
+      <entry key="M15" value="4.550499005116841E-8" />
+      <entry key="M30" value="2.1331898661668263E-4" />
+      <entry key="H1" value="0.014605443732276074" />
+      <entry key="H2" value="0.12085298396099317" />
+      <entry key="H4" value="0.3476391576922733" />
+      <entry key="D1" value="0.8385354896998444" />
+      <entry key="W1" value="0.9751568876834269" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.517503162834246" />
+      <entry key="MS500" value="4.579690807895952" />
+      <entry key="S2" value="12.100198338564695" />
+      <entry key="S5" value="22.69944431430467" />
+      <entry key="S10" value="34.625224008049194" />
+      <entry key="S30" value="50.916287032074685" />
+      <entry key="S60" value="56.908621669004106" />
+      <entry key="M2" value="60.303465135986805" />
+      <entry key="M5" value="62.48329440124079" />
+      <entry key="M10" value="63.23581661547014" />
+      <entry key="M15" value="63.497864392976034" />
+      <entry key="M30" value="63.87584749670174" />
+      <entry key="H1" value="64.42415762517705" />
+      <entry key="H2" value="65.304786593811" />
+      <entry key="H4" value="66.42874284262928" />
+      <entry key="D1" value="68.39866809470855" />
+      <entry key="W1" value="68.90836591805981" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 7,
+  &quot;fromUser&quot;: false
+}</component>
   <component name="ProjectId" id="3NNbs2Slgv97LISJIDSPie2XJkG" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
@@ -41,10 +120,13 @@
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.MCP Project settings loaded": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "Spring Boot.ApiManagementServiceApplication.executor": "Run",
+    "Spring Boot.GateKeeper-Recovery-V2.executor": "Coverage",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "master",
+    "git-widget-placeholder": "main",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
     "node.js.detected.package.eslint": "true",
@@ -55,6 +137,22 @@
     "to.speed.mode.migration.done": "true"
   }
 }]]></component>
+  <component name="RunManager">
+    <configuration name="GateKeeper-Recovery-V2" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+      <envs>
+        <env name="DB_PASSWORD" value="Tiger121" />
+        <env name=" GATEKEEPER_JWT_ACTIVE_KEY_ID" value="gatekeeper-2026" />
+        <env name=" GATEKEEPER_JWT_PRIVATE_KEY_PATH" value="C:\GateKeeper-Keys\private\gatekeeper-2026-private.pem" />
+        <env name=" GATEKEEPER_JWT_PUBLIC_KEY_DIRECTORY" value="C:\GateKeeper-Keys\public" />
+        <env name=" DB_USERNAME" value="root" />
+      </envs>
+      <module name="API-management-Service" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="Gatekeeper.API_management_Service.ApiManagementServiceApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -75,5 +173,8 @@
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/Gatekeeper$GateKeeper_Recovery_V2.ic" NAME="GateKeeper-Recovery-V2 Coverage Results" MODIFIED="1798099238085" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
   </component>
 </project>
