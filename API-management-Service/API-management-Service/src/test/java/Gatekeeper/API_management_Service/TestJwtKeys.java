@@ -5,14 +5,17 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.KeyPair;
 import java.security.KeyPairGenerator;
+import java.security.interfaces.RSAPublicKey;
 import java.util.Base64;
 
 final class TestJwtKeys {
     private static final Path DIRECTORY;
     private static final Path PRIVATE_KEY;
+    private static RSAPublicKey PUBLIC_KEY;
     static {
         try {
             KeyPairGenerator generator=KeyPairGenerator.getInstance("RSA");generator.initialize(2048);KeyPair pair=generator.generateKeyPair();
+            PUBLIC_KEY=(RSAPublicKey)pair.getPublic();
             Path root=Files.createTempDirectory("gatekeeper-test-jwt-"); DIRECTORY=Files.createDirectory(root.resolve("public"));
             PRIVATE_KEY=root.resolve("private.pem");
             Files.writeString(DIRECTORY.resolve("test-kid.pem"),pem("PUBLIC KEY",pair.getPublic().getEncoded()));
@@ -28,7 +31,10 @@ final class TestJwtKeys {
         registry.add("gatekeeper.security.jwt.issuer",()->"gatekeeper-test-issuer");
         registry.add("gatekeeper.security.jwt.management-audience",()->"gatekeeper-test-management");
         registry.add("gatekeeper.security.jwt.gateway-audience",()->"gatekeeper-test-gateway");
+        registry.add("gatekeeper.security.jwt.api-consumer-audience",()->"gatekeeper-test-api-consumer");
     }
+
+    static RSAPublicKey publicKey() { return PUBLIC_KEY; }
 
     private static String pem(String label,byte[] bytes) {
         String encoded=Base64.getMimeEncoder(64,new byte[]{'\n'}).encodeToString(bytes);

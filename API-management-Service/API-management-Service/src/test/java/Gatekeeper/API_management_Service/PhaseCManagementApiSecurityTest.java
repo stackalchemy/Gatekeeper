@@ -128,6 +128,57 @@ class PhaseCManagementApiSecurityTest {
                 .andExpect(status().isUnauthorized());
     }
 
+    @Test void apiConsumerGetsSeparateShortLivedTokenAndCannotUseManagementAudience() throws Exception {
+        Organization organization=createOrganization("consumer");
+        String platformPassword=randomSecret();
+        ManagementUser platform=createUser(null,ManagementRoleCode.PLATFORM_ADMIN,unique("platform"),platformPassword);
+        String managementToken=login(platform.getUsername(),platformPassword);
+        String clientId=unique("consumer");
+        String provisioned=mvc.perform(post("/api/v1/organizations/"+organization.getId()+"/api-consumers")
+                .header("Authorization","Bearer "+managementToken).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"clientId\":\""+clientId+"\"}"))
+                .andExpect(status().isCreated()).andExpect(jsonPath("$.clientSecret").isNotEmpty())
+                .andExpect(jsonPath("$.secretHash").doesNotExist()).andReturn().getResponse().getContentAsString();
+        java.util.regex.Matcher secretMatcher=java.util.regex.Pattern.compile("\\\"clientSecret\\\":\\\"([^\\\"]+)\\\"").matcher(provisioned);
+        assertThat(secretMatcher.find()).isTrue();
+        String clientSecret=secretMatcher.group(1);
+        String tokenResponse=mvc.perform(post("/api/v1/auth/api-client-token").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"clientId\":\""+clientId+"\",\"clientSecret\":\""+clientSecret+"\"}"))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        String apiToken=accessToken(tokenResponse);
+        com.nimbusds.jwt.SignedJWT parsed=com.nimbusds.jwt.SignedJWT.parse(apiToken);
+        assertThat(parsed.verify(new com.nimbusds.jose.crypto.RSASSAVerifier(TestJwtKeys.publicKey()))).isTrue();
+        assertThat(parsed.getJWTClaimsSet().getAudience()).containsExactly("gatekeeper-test-api-consumer");
+        assertThat(parsed.getJWTClaimsSet().getClaim("role")).isEqualTo("API_CONSUMER");
+        assertThat(parsed.getJWTClaimsSet().getClaim("token_use")).isEqualTo("api_consumer");
+        assertThat(((Number)parsed.getJWTClaimsSet().getClaim("organization_id")).longValue()).isEqualTo(organization.getId());
+        assertThatThrownBy(()->jwtDecoder.decode(apiToken)).isInstanceOf(JwtException.class);
+        mvc.perform(post("/api/v1/auth/api-client-token").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"clientId\":\""+clientId+"\",\"clientSecret\":\"wrong-secret\"}"))
+                .andExpect(status().isUnauthorized());
+        mvc.perform(patch("/api/v1/organizations/"+organization.getId()+"/api-consumers/"+clientId+"/enabled")
+                .header("Authorization","Bearer "+managementToken).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"enabled\":false}" )).andExpect(status().isNoContent());
+        mvc.perform(post("/api/v1/auth/api-client-token").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"clientId\":\""+clientId+"\",\"clientSecret\":\""+clientSecret+"\"}"))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test void tenantAdminCanProvisionConsumerOnlyForOwnOrganization() throws Exception {
+        Organization own=createOrganization("consumer-own"); Organization other=createOrganization("consumer-other");
+        String tenantPassword=randomSecret();
+        ManagementUser tenant=createUser(own,ManagementRoleCode.TENANT_ADMIN,unique("tenant"),tenantPassword);
+        String token=login(tenant.getUsername(),tenantPassword);
+        mvc.perform(post("/api/v1/organizations/"+own.getId()+"/api-consumers")
+                .header("Authorization","Bearer "+token).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"clientId\":\""+unique("consumer")+"\"}"))
+                .andExpect(status().isCreated()).andExpect(jsonPath("$.organizationId").value(own.getId()));
+        mvc.perform(post("/api/v1/organizations/"+other.getId()+"/api-consumers")
+                .header("Authorization","Bearer "+token).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"clientId\":\""+unique("consumer")+"\"}"))
+                .andExpect(status().isForbidden());
+    }
+
     private String login(String username,String password) throws Exception {
         String response=mvc.perform(post("/api/v1/auth/login").contentType(MediaType.APPLICATION_JSON)
                 .content(loginBody(username,password))).andExpect(status().isOk())
@@ -144,6 +195,7 @@ class PhaseCManagementApiSecurityTest {
     private Organization createOrganization(String prefix){Organization organization=organizations.saveAndFlush(new Organization(prefix+unique("org"),prefix+UUID.randomUUID().toString().replace("-","")));organization.activate();return organizations.saveAndFlush(organization);}
     private ManagementUser createUser(Organization organization,ManagementRoleCode code,String username,String secret){ManagementRole role=roles.findByCode(code).orElseGet(()->roles.saveAndFlush(new ManagementRole(code,code.name())));return users.saveAndFlush(new ManagementUser(organization,role,username,passwordEncoder.encode(secret)));}
     private String unique(String prefix){return prefix+UUID.randomUUID().toString().replace("-","").substring(0,16);}
+    private String randomSecret(){return UUID.randomUUID().toString()+UUID.randomUUID().toString();}
     private String loginBody(String username,String password){return "{\"username\":\""+username+"\",\"password\":\""+password+"\"}";}
     private String accessToken(String json){java.util.regex.Matcher matcher=java.util.regex.Pattern.compile("\\\"accessToken\\\":\\\"([^\\\"]+)\\\"").matcher(json);if(!matcher.find())throw new AssertionError("Access token response is missing accessToken");return matcher.group(1);}
 }

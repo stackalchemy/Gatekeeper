@@ -28,7 +28,10 @@ public final class JwtKeyManager {
         requireText(properties.getIssuer(), "gatekeeper.security.jwt.issuer");
         requireText(properties.getManagementAudience(), "gatekeeper.security.jwt.management-audience");
         requireText(properties.getGatewayAudience(), "gatekeeper.security.jwt.gateway-audience");
-        if (properties.getManagementAudience().equals(properties.getGatewayAudience())) throw new IllegalStateException("Management and gateway JWT audiences must differ");
+        requireText(properties.getApiConsumerAudience(), "gatekeeper.security.jwt.api-consumer-audience");
+        if (Set.of(properties.getManagementAudience(), properties.getGatewayAudience(), properties.getApiConsumerAudience()).size() != 3) {
+            throw new IllegalStateException("Management, gateway, and API-consumer JWT audiences must differ");
+        }
         if (properties.getAccessTokenTtl() == null || properties.getAccessTokenTtl().isZero() || properties.getAccessTokenTtl().isNegative()) throw new IllegalStateException("JWT access-token TTL must be positive");
         if (!properties.getActiveKeyId().matches("[A-Za-z0-9._-]{1,64}")) throw new IllegalStateException("JWT active key id is invalid");
         try {

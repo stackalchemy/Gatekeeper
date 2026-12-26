@@ -4,6 +4,7 @@ import Gatekeeper.API_management_Service.Configuration.JwtKeyManager;
 import Gatekeeper.API_management_Service.Configuration.JwtProperties;
 import Gatekeeper.API_management_Service.DTO.Auth.AccessTokenResponse;
 import Gatekeeper.API_management_Service.Entity.ManagementUser;
+import Gatekeeper.API_management_Service.Entity.ApiConsumer;
 import Gatekeeper.API_management_Service.Entity.enums.ManagementRoleCode;
 import org.springframework.security.oauth2.jose.jws.SignatureAlgorithm;
 import org.springframework.security.oauth2.jwt.*;
@@ -36,5 +37,22 @@ public class ManagementJwtService {
         JwsHeader header = JwsHeader.with(SignatureAlgorithm.RS256).keyId(keys.activeKeyId()).build();
         String token = encoder.encode(JwtEncoderParameters.from(header, claimSet)).getTokenValue();
         return new AccessTokenResponse(token, "Bearer", properties.getAccessTokenTtl().toSeconds());
+    }
+
+    public AccessTokenResponse issueApiConsumer(ApiConsumer consumer) {
+        Instant now = Instant.now();
+        Instant expires = now.plus(properties.getApiConsumerTokenTtl());
+        Map<String, Object> claims = new HashMap<>();
+        claims.put("role", "API_CONSUMER");
+        claims.put("token_use", "api_consumer");
+        claims.put("consumer_id", consumer.getId());
+        claims.put("organization_id", consumer.getOrganizationId());
+        JwtClaimsSet claimSet = JwtClaimsSet.builder().issuer(properties.getIssuer())
+                .audience(List.of(properties.getApiConsumerAudience()))
+                .subject(consumer.getClientId()).issuedAt(now).expiresAt(expires).id(UUID.randomUUID().toString())
+                .claims(map -> map.putAll(claims)).build();
+        JwsHeader header = JwsHeader.with(SignatureAlgorithm.RS256).keyId(keys.activeKeyId()).build();
+        String token = encoder.encode(JwtEncoderParameters.from(header, claimSet)).getTokenValue();
+        return new AccessTokenResponse(token, "Bearer", properties.getApiConsumerTokenTtl().toSeconds());
     }
 }

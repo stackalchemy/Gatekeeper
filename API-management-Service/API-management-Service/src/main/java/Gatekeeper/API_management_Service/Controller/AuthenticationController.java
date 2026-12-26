@@ -29,6 +29,11 @@ public class AuthenticationController {
         return ResponseEntity.ok(authentication.gatewayToken(request.clientId(), request.clientSecret()));
     }
 
+    @PostMapping("/api-client-token")
+    public ResponseEntity<AccessTokenResponse> apiConsumerToken(@Valid @RequestBody ApiConsumerCredentialsRequest request) {
+        return ResponseEntity.ok(authentication.apiConsumerToken(request.clientId(), request.clientSecret()));
+    }
+
     @GetMapping(value = "/jwks.json", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Map<String, Object>> jwks() {
         return ResponseEntity.ok().cacheControl(CacheControl.maxAge(java.time.Duration.ofSeconds(60)).cachePublic())

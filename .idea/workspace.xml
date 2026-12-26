@@ -5,16 +5,18 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="23d6dba8-51a9-4c89-a660-d3088febd5cb" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/API-management-Service/API-management-Service/src/main/java/Gatekeeper/API_management_Service/Entity/Organization.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/API-management-Service/API-management-Service/src/main/java/Gatekeeper/API_management_Service/Entity/enums/OrganizationStatus.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/API-management-Service/API-management-Service/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/API-management-Service/API-management-Service/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/API-management-Service/API-management-Service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/API-management-Service/API-management-Service/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/API-management-Service/API-management-Service/src/main/java/Gatekeeper/API_management_Service/ApiManagementServiceApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/API-management-Service/API-management-Service/src/main/java/Gatekeeper/API_management_Service/ApiManagementServiceApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/API-management-Service/API-management-Service/src/main/java/Gatekeeper/API_management_Service/Configuration/JwtProperties.java" beforeDir="false" afterPath="$PROJECT_DIR$/API-management-Service/API-management-Service/src/main/java/Gatekeeper/API_management_Service/Configuration/JwtProperties.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/API-management-Service/API-management-Service/src/main/java/Gatekeeper/API_management_Service/Configuration/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/API-management-Service/API-management-Service/src/main/java/Gatekeeper/API_management_Service/Configuration/SecurityConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/API-management-Service/API-management-Service/src/main/java/Gatekeeper/API_management_Service/Controller/AuthenticationController.java" beforeDir="false" afterPath="$PROJECT_DIR$/API-management-Service/API-management-Service/src/main/java/Gatekeeper/API_management_Service/Controller/AuthenticationController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/API-management-Service/API-management-Service/src/main/java/Gatekeeper/API_management_Service/Service/ManagementAuthenticationService.java" beforeDir="false" afterPath="$PROJECT_DIR$/API-management-Service/API-management-Service/src/main/java/Gatekeeper/API_management_Service/Service/ManagementAuthenticationService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/API-management-Service/API-management-Service/src/main/java/Gatekeeper/API_management_Service/Service/ManagementJwtService.java" beforeDir="false" afterPath="$PROJECT_DIR$/API-management-Service/API-management-Service/src/main/java/Gatekeeper/API_management_Service/Service/ManagementJwtService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/API-management-Service/API-management-Service/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/API-management-Service/API-management-Service/src/main/resources/application.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/API-management-Service/API-management-Service/src/test/java/Gatekeeper/API_management_Service/ApiManagementServiceApplicationTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/API-management-Service/API-management-Service/src/test/java/Gatekeeper/API_management_Service/ApiManagementServiceApplicationTests.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/API-management-Service/API-management-Service/src/test/java/Gatekeeper/API_management_Service/PhaseCManagementApiSecurityTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/API-management-Service/API-management-Service/src/test/java/Gatekeeper/API_management_Service/PhaseCManagementApiSecurityTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/API-management-Service/API-management-Service/src/test/java/Gatekeeper/API_management_Service/TestJwtKeys.java" beforeDir="false" afterPath="$PROJECT_DIR$/API-management-Service/API-management-Service/src/test/java/Gatekeeper/API_management_Service/TestJwtKeys.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Smart-gateway-service/Smart-gateway-service/src/main/java/Gatekeeper/Smart_gateway_service/Configuration/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/Smart-gateway-service/Smart-gateway-service/src/main/java/Gatekeeper/Smart_gateway_service/Configuration/SecurityConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Smart-gateway-service/Smart-gateway-service/src/main/java/Gatekeeper/Smart_gateway_service/SmartGatewayServiceApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/Smart-gateway-service/Smart-gateway-service/src/main/java/Gatekeeper/Smart_gateway_service/SmartGatewayServiceApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Smart-gateway-service/Smart-gateway-service/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/Smart-gateway-service/Smart-gateway-service/src/main/resources/application.properties" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -49,23 +51,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.6367360939234423" />
-      <entry key="MS500" value="4.643232009920125" />
-      <entry key="S2" value="12.14334203609079" />
-      <entry key="S5" value="22.734086918586552" />
-      <entry key="S10" value="34.65256237382611" />
-      <entry key="S30" value="50.92997859750386" />
-      <entry key="S60" value="56.91631066105616" />
-      <entry key="M2" value="60.30754858745053" />
-      <entry key="M5" value="62.48498917059947" />
-      <entry key="M10" value="63.236675091121484" />
-      <entry key="M15" value="63.498442983425" />
-      <entry key="M30" value="63.875950733092395" />
-      <entry key="H1" value="64.40975201147322" />
-      <entry key="H2" value="65.18407095136453" />
-      <entry key="H4" value="66.08119638294897" />
-      <entry key="D1" value="67.56015504248889" />
-      <entry key="W1" value="67.93321249336624" />
+      <entry key="MS100" value="1.674647952719353" />
+      <entry key="MS500" value="4.100525586793874" />
+      <entry key="S2" value="8.48106666298904" />
+      <entry key="S5" value="12.852449322350862" />
+      <entry key="S10" value="18.48834097991059" />
+      <entry key="S30" value="33.55357307869675" />
+      <entry key="S60" value="43.425564236986666" />
+      <entry key="M2" value="51.11931203348774" />
+      <entry key="M5" value="65.28222528433902" />
+      <entry key="M10" value="82.37767861084778" />
+      <entry key="M15" value="92.3116607867547" />
+      <entry key="M30" value="105.8373402874422" />
+      <entry key="H1" value="114.6267099855008" />
+      <entry key="H2" value="120.04691483864505" />
+      <entry key="H4" value="123.42869724069554" />
+      <entry key="D1" value="127.10126857597912" />
+      <entry key="W1" value="127.86712642808315" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -73,37 +75,37 @@
       <entry key="S2" value="0.0" />
       <entry key="S5" value="0.0" />
       <entry key="S10" value="0.0" />
-      <entry key="S30" value="5.51786044838356E-221" />
-      <entry key="S60" value="7.428230239016256E-111" />
-      <entry key="M2" value="8.618718140777243E-56" />
-      <entry key="M5" value="9.422737035935163E-23" />
-      <entry key="M10" value="9.70707836371746E-12" />
-      <entry key="M15" value="4.550499005116841E-8" />
-      <entry key="M30" value="2.1331898661668263E-4" />
-      <entry key="H1" value="0.014605443732276074" />
-      <entry key="H2" value="0.12085298396099317" />
-      <entry key="H4" value="0.3476391576922733" />
-      <entry key="D1" value="0.8385354896998444" />
-      <entry key="W1" value="0.9751568876834269" />
+      <entry key="S30" value="3.13355517465903E-229" />
+      <entry key="S60" value="5.597816694622136E-115" />
+      <entry key="M2" value="7.48185584906723E-58" />
+      <entry key="M5" value="1.4112492840309114E-23" />
+      <entry key="M10" value="3.7566597983194E-12" />
+      <entry key="M15" value="2.4165803783450902E-8" />
+      <entry key="M30" value="1.554535422029711E-4" />
+      <entry key="H1" value="0.01246810098623568" />
+      <entry key="H2" value="0.111660651020114" />
+      <entry key="H4" value="0.3341566264794308" />
+      <entry key="D1" value="0.8330255966121752" />
+      <entry key="W1" value="0.9742389262199338" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.517503162834246" />
-      <entry key="MS500" value="4.579690807895952" />
-      <entry key="S2" value="12.100198338564695" />
-      <entry key="S5" value="22.69944431430467" />
-      <entry key="S10" value="34.625224008049194" />
-      <entry key="S30" value="50.916287032074685" />
-      <entry key="S60" value="56.908621669004106" />
-      <entry key="M2" value="60.303465135986805" />
-      <entry key="M5" value="62.48329440124079" />
-      <entry key="M10" value="63.23581661547014" />
-      <entry key="M15" value="63.497864392976034" />
-      <entry key="M30" value="63.87584749670174" />
-      <entry key="H1" value="64.42415762517705" />
-      <entry key="H2" value="65.304786593811" />
-      <entry key="H4" value="66.42874284262928" />
-      <entry key="D1" value="68.39866809470855" />
-      <entry key="W1" value="68.90836591805981" />
+      <entry key="MS100" value="1.5375431385501126" />
+      <entry key="MS500" value="4.026451698488319" />
+      <entry key="S2" value="8.331099742373803" />
+      <entry key="S5" value="12.717788547328706" />
+      <entry key="S10" value="18.38147416259492" />
+      <entry key="S30" value="33.480312268348364" />
+      <entry key="S60" value="43.375340661207936" />
+      <entry key="M2" value="51.08903913873709" />
+      <entry key="M5" value="65.26832482768222" />
+      <entry key="M10" value="82.37023197471159" />
+      <entry key="M15" value="92.30654325524847" />
+      <entry key="M30" value="105.8348255714361" />
+      <entry key="H1" value="114.63777903883633" />
+      <entry key="H2" value="120.15783216814881" />
+      <entry key="H4" value="123.76245599989265" />
+      <entry key="D1" value="127.93422034508747" />
+      <entry key="W1" value="128.84135453019806" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -122,8 +124,10 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "Spring Boot.AnalyticsServiceApplication.executor": "Run",
     "Spring Boot.ApiManagementServiceApplication.executor": "Run",
-    "Spring Boot.GateKeeper-Recovery-V2.executor": "Coverage",
+    "Spring Boot.GateKeeper-Recovery-V2.executor": "Run",
+    "Spring Boot.SmartGatewayServiceApplication.executor": "Run",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
     "git-widget-placeholder": "main",
@@ -137,14 +141,14 @@
     "to.speed.mode.migration.done": "true"
   }
 }]]></component>
-  <component name="RunManager">
+  <component name="RunManager" selected="Spring Boot.SmartGatewayServiceApplication">
     <configuration name="GateKeeper-Recovery-V2" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
       <envs>
+        <env name="DB_USERNAME" value="root" />
         <env name="DB_PASSWORD" value="Tiger121" />
-        <env name=" GATEKEEPER_JWT_ACTIVE_KEY_ID" value="gatekeeper-2026" />
-        <env name=" GATEKEEPER_JWT_PRIVATE_KEY_PATH" value="C:\GateKeeper-Keys\private\gatekeeper-2026-private.pem" />
-        <env name=" GATEKEEPER_JWT_PUBLIC_KEY_DIRECTORY" value="C:\GateKeeper-Keys\public" />
-        <env name=" DB_USERNAME" value="root" />
+        <env name="GATEKEEPER_JWT_ACTIVE_KEY_ID" value="gatekeeper-2026" />
+        <env name="GATEKEEPER_JWT_PRIVATE_KEY_PATH" value="C:\GateKeeper-Keys\private\gatekeeper-2026-private.pem" />
+        <env name="GATEKEEPER_JWT_PUBLIC_KEY_DIRECTORY" value="C:\GateKeeper-Keys\public" />
       </envs>
       <module name="API-management-Service" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="Gatekeeper.API_management_Service.ApiManagementServiceApplication" />
@@ -152,6 +156,18 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="SmartGatewayServiceApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+      <option name="ACTIVE_PROFILES" value="GATEKEEPER_ORGANIZATION_ID=1;GATEKEEPER_ROUTE_REFRESH_INTERVAL_MS=30000" />
+      <module name="Smart-gateway-service" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="Gatekeeper.Smart_gateway_service.SmartGatewayServiceApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <list>
+      <item itemvalue="Spring Boot.GateKeeper-Recovery-V2" />
+      <item itemvalue="Spring Boot.SmartGatewayServiceApplication" />
+    </list>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>

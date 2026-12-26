@@ -14,10 +14,13 @@ public class ManagementAuthenticationService {
     private final PasswordEncoder passwordEncoder;
     private final ManagementJwtService tokens;
     private final ControlPlaneAuditService audit;
+    private final ApiConsumerService apiConsumers;
 
     public ManagementAuthenticationService(ManagementUserService users, PasswordEncoder passwordEncoder,
-                                           ManagementJwtService tokens, ControlPlaneAuditService audit) {
+                                           ManagementJwtService tokens, ControlPlaneAuditService audit,
+                                           ApiConsumerService apiConsumers) {
         this.users = users; this.passwordEncoder = passwordEncoder; this.tokens = tokens; this.audit = audit;
+        this.apiConsumers = apiConsumers;
     }
 
     @Transactional
@@ -38,5 +41,13 @@ public class ManagementAuthenticationService {
                 .orElseThrow(() -> new BadCredentialsException("Invalid client credentials"));
         audit.recordSuccess(null, client.getUsername(), "AUTHENTICATE_GATEWAY_SERVICE", "MANAGEMENT_USER", client.getUsername(), null, 0L, null);
         return tokens.issue(client, true);
+    }
+
+    @Transactional
+    public AccessTokenResponse apiConsumerToken(String clientId, String clientSecret) {
+        var consumer = apiConsumers.authenticate(clientId, clientSecret);
+        audit.recordSuccess(null, consumer.getClientId(), "AUTHENTICATE_API_CONSUMER", "API_CONSUMER",
+                consumer.getClientId(), null, 0L, null);
+        return tokens.issueApiConsumer(consumer);
     }
 }
